@@ -1,0 +1,9 @@
+// Ressources de l'interface : icône et table de messages du journal Windows (produite par mc.exe dans le
+// dossier intermédiaire, la même que celle de l'agent).
+#pragma code_page(65001)
+
+#include "resource.h"
+
+IDI_APP ICON "WinSentinelGui.ico"
+
+#include "Messages.rc"

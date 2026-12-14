@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{B0F51AD9-E512-43DD-8659-85E3E01CC135}</ProjectGuid>
+    <RootNamespace>WinSentinelGui</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\WinSentinel.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <TargetName>WinSentinelGui</TargetName>
+  </PropertyGroup>
+  <!-- Interface graphique : fenêtre Win32, sans dépendance hors Windows. Elle reprend les collecteurs de
+       l'agent (compilés ici depuis ..\WinSentinel, comme dans WinSentinel.Tests) et la bibliothèque
+       WinSentinel.Core : mêmes lectures, mêmes règles, mêmes journaux. Le projet de l'agent n'est pas
+       modifié, et WinSentinel.exe reste identique. -->
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+    <Manifest>
+      <!-- Contrôles communs version 6 (styles visuels) et mise à l'échelle par écran (PerMonitorV2). -->
+      <AdditionalManifestFiles>WinSentinelGui.manifest;%(AdditionalManifestFiles)</AdditionalManifestFiles>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="MainWindow.h" />
+    <ClInclude Include="Pages.h" />
+    <ClInclude Include="..\WinSentinel\Console.h" />
+    <ClInclude Include="..\WinSentinel\FileInspector.h" />
+    <ClInclude Include="..\WinSentinel\JournalOutputs.h" />
+    <ClInclude Include="..\WinSentinel\LiveContext.h" />
+    <ClInclude Include="..\WinSentinel\ProcessCollector.h" />
+    <ClInclude Include="..\WinSentinel\RegistryCollector.h" />
+    <ClInclude Include="..\WinSentinel\Report.h" />
+    <ClInclude Include="..\WinSentinel\StartupCollector.h" />
+    <ClInclude Include="resource.h" />
+    <ClInclude Include="Session.h" />
+    <ClInclude Include="Table.h" />
+    <ClInclude Include="Ui.h" />
+    <ClInclude Include="ViewModel.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="InventoryPages.cpp" />
+    <ClCompile Include="JournalPage.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="MainWindow.cpp" />
+    <ClCompile Include="Page.cpp" />
+    <ClCompile Include="Session.cpp" />
+    <ClCompile Include="SessionPages.cpp" />
+    <ClCompile Include="Table.cpp" />
+    <ClCompile Include="Ui.cpp" />
+    <ClCompile Include="ViewModel.cpp" />
+    <!-- Collecteurs et sorties de l'agent, en lecture seule (sauf les journaux demandés). -->
+    <ClCompile Include="..\WinSentinel\Console.cpp" />
+    <ClCompile Include="..\WinSentinel\FileInspector.cpp" />
+    <ClCompile Include="..\WinSentinel\JournalOutputs.cpp" />
+    <ClCompile Include="..\WinSentinel\LiveContext.cpp" />
+    <ClCompile Include="..\WinSentinel\ProcessCollector.cpp" />
+    <ClCompile Include="..\WinSentinel\RegistryCollector.cpp" />
+    <ClCompile Include="..\WinSentinel\Report.cpp" />
+    <ClCompile Include="..\WinSentinel\StartupCollector.cpp" />
+  </ItemGroup>
+  <!-- Table de messages du journal Windows, la même que celle de l'agent : l'interface publie les mêmes
+       événements. WinSentinelGui.rc inclut le Messages.rc produit par mc.exe. -->
+  <ItemGroup>
+    <CustomBuild Include="..\WinSentinel\Messages.mc">
+      <Command>mc.exe -cp utf-8 -h "$(IntDir)." -r "$(IntDir)." "%(FullPath)"</Command>
+      <Outputs>$(IntDir)Messages.h;$(IntDir)Messages.rc;$(IntDir)MSG00000.bin</Outputs>
+      <Message>Table de messages : %(Filename)%(Extension)</Message>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="WinSentinelGui.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="WinSentinelGui.ico" />
+    <Manifest Include="WinSentinelGui.manifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WinSentinel.Core\WinSentinel.Core.vcxproj">
+      <Project>{9FD8888F-9E46-4AD7-9FD7-915AB8633EC4}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

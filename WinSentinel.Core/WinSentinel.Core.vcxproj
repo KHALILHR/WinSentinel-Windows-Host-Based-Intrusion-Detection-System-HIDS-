@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{9FD8888F-9E46-4AD7-9FD7-915AB8633EC4}</ProjectGuid>
+    <RootNamespace>WinSentinelCore</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\WinSentinel.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <!-- Logique pure (sans WinAPI) partagée par l'agent et les tests. -->
+  <ItemGroup>
+    <ClInclude Include="Alert.h" />
+    <ClInclude Include="AlertJson.h" />
+    <ClInclude Include="CommandLine.h" />
+    <ClInclude Include="DetectionEngine.h" />
+    <ClInclude Include="EventRecord.h" />
+    <ClInclude Include="Hex.h" />
+    <ClInclude Include="Journal.h" />
+    <ClInclude Include="JournalFile.h" />
+    <ClInclude Include="Observation.h" />
+    <ClInclude Include="PathUtils.h" />
+    <ClInclude Include="ProcessStatus.h" />
+    <ClInclude Include="RegistryData.h" />
+    <ClInclude Include="ReplayFile.h" />
+    <ClInclude Include="RunKeys.h" />
+    <ClInclude Include="RunTarget.h" />
+    <ClInclude Include="StartupItems.h" />
+    <ClInclude Include="Text.h" />
+    <ClInclude Include="TimeFormat.h" />
+    <ClInclude Include="TrustResult.h" />
+    <ClInclude Include="WindowsPath.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Alert.cpp" />
+    <ClCompile Include="AlertJson.cpp" />
+    <ClCompile Include="CommandLine.cpp" />
+    <ClCompile Include="DetectionEngine.cpp" />
+    <ClCompile Include="EventRecord.cpp" />
+    <ClCompile Include="Hex.cpp" />
+    <ClCompile Include="Journal.cpp" />
+    <ClCompile Include="JournalFile.cpp" />
+    <ClCompile Include="PathUtils.cpp" />
+    <ClCompile Include="ProcessStatus.cpp" />
+    <ClCompile Include="RegistryData.cpp" />
+    <ClCompile Include="ReplayFile.cpp" />
+    <ClCompile Include="RunKeys.cpp" />
+    <ClCompile Include="RunTarget.cpp" />
+    <ClCompile Include="StartupItems.cpp" />
+    <ClCompile Include="Text.cpp" />
+    <ClCompile Include="TimeFormat.cpp" />
+    <ClCompile Include="TrustResult.cpp" />
+    <ClCompile Include="WindowsPath.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

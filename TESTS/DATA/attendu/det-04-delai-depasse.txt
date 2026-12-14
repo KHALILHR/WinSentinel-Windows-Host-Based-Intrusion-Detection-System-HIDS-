@@ -1,0 +1,38 @@
+3 états. Provenance : rejeu de données synthétiques, et non observation de cette machine.
+Contexte synthétique (ligne 1) : variables d'environnement du scénario.
+Dossiers surveillés (R1) : %TEMP% = C:\Users\user\AppData\Local\Temp ; %APPDATA% = C:\Users\user\AppData\Roaming
+Fenêtre de corrélation (R3) : 120 s. Identifiants d'alerte : WS-TEST-NNNN.
+
+État 1 (ligne 2) — 2026-11-30T09:00:00.000Z — Référence Run synthétique
+2026-11-30T09:00:00.000Z  [rejeu]  RÉFÉRENCE          HKCU\Software\Microsoft\Windows\CurrentVersion\Run : PRÉSENTE, 1 valeur
+        OneDrive                       REG_SZ         "C:\Users\user\AppData\Local\Microsoft\OneDrive\OneDrive.exe" /background
+2026-11-30T09:00:00.000Z  [rejeu]  RÉFÉRENCE          HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Run : PRÉSENTE, 2 valeurs
+        SecurityHealth                 REG_EXPAND_SZ  %windir%\system32\SecurityHealthSystray.exe
+        VMware User Process            REG_SZ         "C:\Program Files\VMware\VMware Tools\vmtoolsd.exe" -n vmusr
+2026-11-30T09:00:00.000Z  [rejeu]  RÉFÉRENCE          HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Run : PRÉSENTE, 0 valeur
+
+État 2 (ligne 3) — 2026-11-30T09:00:10.000Z — La démo non signée tourne depuis %TEMP%
+        Cliché de 2 processus.
+2026-11-30T09:00:10.000Z  [rejeu]  ALERTE R1  moyenne  WS-TEST-0001
+        Exécutable non signé sous %TEMP%
+        Processus : WinSentinelDemo.exe, PID 4242 (parent 2404), créé à 2026-11-30T09:00:08.000Z
+        Chemin    : C:\Users\user\AppData\Local\Temp\WinSentinelDemo\WinSentinelDemo.exe
+        Dossier   : %TEMP% (C:\Users\user\AppData\Local\Temp)
+        SHA-256   : BD4A12028A73C9712F1C4426605C7158E5FFBA02D24EC7659F46118234C18CB9
+        Signature : ABSENTE  [WinVerifyTrust, code 0x800B0100]
+
+État 3 (ligne 4) — 2026-11-30T09:02:11.000Z — La valeur Run apparaît 121 s après l'alerte R1
+2026-11-30T09:02:11.000Z  [rejeu]  AJOUT              HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+        Valeur    : WinSentinelDemo
+        Après     : REG_SZ  "C:\Users\user\AppData\Local\Temp\WinSentinelDemo\WinSentinelDemo.exe"
+        Dernier état valide : 2026-11-30T09:00:00.000Z
+2026-11-30T09:02:11.000Z  [rejeu]  ALERTE R2  moyenne  WS-TEST-0002
+        Valeur Run ajoutée
+        Clé       : HKCU\Software\Microsoft\Windows\CurrentVersion\Run
+        Valeur    : WinSentinelDemo
+        Après     : REG_SZ  "C:\Users\user\AppData\Local\Temp\WinSentinelDemo\WinSentinelDemo.exe"
+        Cible     : C:\Users\user\AppData\Local\Temp\WinSentinelDemo\WinSentinelDemo.exe (déterminée)
+        Dernier état valide : 2026-11-30T09:00:00.000Z
+
+Bilan : 3 états rejoués ; 1 ajout, 0 modification, 0 suppression ; 0 erreur de lecture signalée.
+Alertes : R1 1, R2 1, R3 0 ; 0 note ; 2 instances de processus examinées.

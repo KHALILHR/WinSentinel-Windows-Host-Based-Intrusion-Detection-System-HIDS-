@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>16.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{3AC66C15-EE53-4C3E-BD41-778C4181D373}</ProjectGuid>
+    <RootNamespace>WinSentinel</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v142</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="..\WinSentinel.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <!-- Agent : interface console et collecteurs WinAPI. -->
+  <ItemGroup>
+    <ClInclude Include="Console.h" />
+    <ClInclude Include="FileInspector.h" />
+    <ClInclude Include="JournalOutputs.h" />
+    <ClInclude Include="LiveContext.h" />
+    <ClInclude Include="MonitorCommands.h" />
+    <ClInclude Include="ProcessCollector.h" />
+    <ClInclude Include="RegistryCollector.h" />
+    <ClInclude Include="Report.h" />
+    <ClInclude Include="Win32Util.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Console.cpp" />
+    <ClCompile Include="FileInspector.cpp" />
+    <ClCompile Include="JournalOutputs.cpp" />
+    <ClCompile Include="LiveContext.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="MonitorCommands.cpp" />
+    <ClCompile Include="ProcessCollector.cpp" />
+    <ClCompile Include="RegistryCollector.cpp" />
+    <ClCompile Include="Report.cpp" />
+    <ClCompile Include="StartupCollector.cpp" />
+  </ItemGroup>
+  <!-- Table de messages du journal Windows (étape 5) : mc.exe produit Messages.h, Messages.rc et
+       MSG00000.bin dans le dossier intermédiaire ; le .rc est compilé dans les ressources du binaire. -->
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ResourceCompile>
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="Messages.mc">
+      <Command>mc.exe -cp utf-8 -h "$(IntDir)." -r "$(IntDir)." "%(FullPath)"</Command>
+      <Outputs>$(IntDir)Messages.h;$(IntDir)Messages.rc;$(IntDir)MSG00000.bin</Outputs>
+      <Message>Table de messages : %(Filename)%(Extension)</Message>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="$(IntDir)Messages.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\WinSentinel.Core\WinSentinel.Core.vcxproj">
+      <Project>{9FD8888F-9E46-4AD7-9FD7-915AB8633EC4}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>
